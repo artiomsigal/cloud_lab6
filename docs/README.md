@@ -5,7 +5,7 @@
 
 ![Планируемая архитектура ЛР №6](architecture.png)
 
-![Редактируемая схема Draw.io](architecture.drawio)
+[Редактируемая схема Draw.io](architecture.drawio)
 
 ## Подготовка и квоты
 
@@ -28,9 +28,9 @@
 curl -sS -i "http://$ALB/"
 ```
 
-**Какой ответ вернул ALB и почему?** В `08:22:31 UTC` ALB вернул `HTTP/1.1 503 Service Temporarily Unavailable` с заголовком `Server: awselb/2.0`. Listener уже принимал запросы, а целевая группа была пуста. Первая попытка открыть DNS в браузере попала в период `provisioning`, когда имя ещё не разрешалось. Фактический HTTP-ответ после активации получен через `curl` из CloudShell. ![Диагностика HTTP-ошибок ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html)
+**Какой ответ вернул ALB и почему?** В `08:22:31 UTC` ALB вернул `HTTP/1.1 503 Service Temporarily Unavailable` с заголовком `Server: awselb/2.0`. Listener уже принимал запросы, а целевая группа была пуста. Первая попытка открыть DNS в браузере попала в период `provisioning`, когда имя ещё не разрешалось. Фактический HTTP-ответ после активации получен через `curl` из CloudShell. [Диагностика HTTP-ошибок ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html)
 
-**Зачем две подсети?** ALB размещает узлы в двух зонах доступности. Если одна зона выйдет из строя, узел и здоровые серверы в другой зоне смогут продолжить обслуживание. Для регионального ALB AWS требует включить минимум две зоны. ![Подсети и зоны ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-subnets.html)
+**Зачем две подсети?** ALB размещает узлы в двух зонах доступности. Если одна зона выйдет из строя, узел и здоровые серверы в другой зоне смогут продолжить обслуживание. Для регионального ALB AWS требует включить минимум две зоны. [Подсети и зоны ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-subnets.html)
 
 ![Конфигурация ALB, listener, целевой группы и правил доступа](screenshots/task1-configuration.png) · ![Настройки Health checks в консоли EC2](screenshots/task1-health-check.png) · ![Метрика `HTTPCode_ELB_503_Count` до запуска EC2](screenshots/task1-http-503.png)
 
@@ -119,13 +119,17 @@ AlarmLow перешла в `ALARM` в `09:32:14 UTC`, через 17 минут 2
 | 09:13 | 422 | 105,50 | 4 |
 | 09:15 | 12 | 3 | 4 |
 
-`RequestCount` и `RequestCountPerTarget` запрошены со статистикой `Sum` за 60 с и измерениями `LoadBalancer` и `TargetGroup`. Для `HealthyHostCount` использована статистика `Minimum`. `09:11 UTC` — переходная минута, в течение которой новые цели начали принимать запросы. ![График CloudWatch](screenshots/task3-cloudwatch-graph.png) · ![Поминутный вывод CloudWatch](screenshots/task3-metric-values.png) · ![Метрики ALB в документации AWS](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
+`RequestCount` и `RequestCountPerTarget` запрошены со статистикой `Sum` за 60 с и измерениями `LoadBalancer` и `TargetGroup`. Для `HealthyHostCount` использована статистика `Minimum`. `09:11 UTC` — переходная минута, в течение которой новые цели начали принимать запросы. ![График CloudWatch](screenshots/task3-cloudwatch-graph.png) 
+![Поминутный вывод CloudWatch](screenshots/task3-metric-values.png) 
+[Метрики ALB в документации AWS](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
 
 **Сколько серверов запустила ASG и почему максимум четыре?** Группа добавила два экземпляра к исходным двум. `MaxSize=4` ограничил суммарную ёмкость четырьмя EC2 даже при превышении целевого значения метрики.
 
-**Почему метрика упала при той же нагрузке?** `RequestCountPerTarget` делит число запросов на число здоровых целей. При 422 запросах за минуту CloudWatch показал 211 на цель с двумя серверами и 105,50 с четырьмя. ![Определение метрики](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
+**Почему метрика упала при той же нагрузке?** `RequestCountPerTarget` делит число запросов на число здоровых целей. При 422 запросах за минуту CloudWatch показал 211 на цель с двумя серверами и 105,50 с четырьмя. 
+![Определение метрики](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
 
-**Почему добавление быстрее удаления?** Для AlarmHigh AWS установил `RequestCountPerTarget > 50` в течение трёх минутных точек из трёх. Для AlarmLow требуется `RequestCountPerTarget < 35` в течение пятнадцати минутных точек из пятнадцати. Быстрое добавление ёмкости сокращает время перегрузки, длинное окно уменьшения защищает от реакции на короткий спад. Прогрев новых экземпляров также откладывает масштабирование вниз. ![Target tracking для EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)
+**Почему добавление быстрее удаления?** Для AlarmHigh AWS установил `RequestCountPerTarget > 50` в течение трёх минутных точек из трёх. Для AlarmLow требуется `RequestCountPerTarget < 35` в течение пятнадцати минутных точек из пятнадцати. Быстрое добавление ёмкости сокращает время перегрузки, длинное окно уменьшения защищает от реакции на короткий спад. Прогрев новых экземпляров также откладывает масштабирование вниз. 
+![Target tracking для EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html)
 
 ## Сводка ресурсов и очистка
 
