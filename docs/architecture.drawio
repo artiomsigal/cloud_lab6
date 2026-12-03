@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ЛР6 — часть 1" id="lab6-part1">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="647" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Лабораторная №6 · Балансировка и Auto Scaling" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;fontColor=#10243a;fontFamily=Arial;fontSize=30;align=left;verticalAlign=top;spacingTop=8;spacingLeft=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="26" y="17" width="1148" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="VPC timecapsule-dev-vpc · eu-central-1" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#839cb4;fontColor=#203e58;fontFamily=Arial;fontSize=19;align=left;verticalAlign=top;spacingTop=8;spacingLeft=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="226" y="87" width="948" height="532" as="geometry" />
+        </mxCell>
+        <mxCell id="asg" value="lab6-asg · desired 2 / min 2 / max 4" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#839cb4;fontColor=#203e58;fontFamily=Arial;fontSize=19;align=left;verticalAlign=top;spacingTop=8;spacingLeft=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="529" y="254" width="618" height="335" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="public-a · eu-central-1a" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#edf5fc;strokeColor=#9bbbd7;fontColor=#244867;fontFamily=Arial;fontSize=17;align=left;verticalAlign=top;spacingTop=8;spacingLeft=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="548" y="322" width="280" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="public-b · eu-central-1b" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#edf5fc;strokeColor=#9bbbd7;fontColor=#244867;fontFamily=Arial;fontSize=17;align=left;verticalAlign=top;spacingTop=8;spacingLeft=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="848" y="322" width="280" height="239" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="Браузер / curl" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#698dae;fontColor=#153954;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="24" y="152" width="145" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" value="lab6-alb · Internet-facing&#10;HTTP :80 · lab6-alb-sg&#10;Узлы в public-a и public-b" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#fff3e0;strokeColor=#cb8232;fontColor=#653e0f;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="263" y="128" width="233" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="tg" value="lab6-tg · Instances&#10;HTTP :80 · /health каждые 10 с" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#698dae;fontColor=#153954;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="263" y="280" width="233" height="83" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" value="Amazon CloudWatch&#10;RequestCountPerTarget&#10;Target tracking = 50" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#e8f5ed;strokeColor=#6a9c7a;fontColor=#23543d;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="263" y="506" width="233" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="lt" value="lab6-lt · Amazon Linux 2023 · t3.micro" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#698dae;fontColor=#153954;fontFamily=Arial;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="612" y="151" width="452" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2a" value="EC2 · Nginx&#10;lab6-web-sg" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#467a9f;fontColor=#164665;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="568" y="381" width="240" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2b" value="EC2 · Nginx&#10;lab6-web-sg" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#467a9f;fontColor=#164665;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="868" y="381" width="240" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="EC2 принимает HTTP :80 только от lab6-alb-sg" style="rounded=1;absoluteArcSize=1;arcSize=13;whiteSpace=wrap;html=0;fillColor=#edf5fc;strokeColor=#edf5fc;fontColor=#244867;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="552" y="501" width="572" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-alb" value="TCP 80" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5045871559633027;" edge="1" parent="1" source="browser" target="alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alb-tg" value="Listener" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.4978540772532189;exitY=1.0;entryX=0.4978540772532189;entryY=0.0;" edge="1" parent="1" source="alb" target="tg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tg-ec2a" value="HTTP" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.4939759036144578;entryX=0.0;entryY=0.4794520547945205;" edge="1" parent="1" source="tg" target="ec2a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="516" y="321" />
+              <mxPoint x="516" y="416" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tg-ec2b" value="HTTP" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.8626609442060086;exitY=1.0;entryX=0.5;entryY=1.0;" edge="1" parent="1" source="tg" target="ec2b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="464" y="478" />
+              <mxPoint x="988" y="478" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tg-cw" value="Метрика" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.4978540772532189;exitY=1.0;entryX=0.4978540772532189;entryY=0.0;dashed=1;" edge="1" parent="1" source="tg" target="cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cw-asg" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.4883720930232558;entryX=0.0;entryY=0.8776119402985074;dashed=1;" edge="1" parent="1" source="cw" target="asg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt-asg" value="Шаблон запуска" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#405c75;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;" edge="1" parent="1" source="lt" target="asg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
